@@ -97,8 +97,10 @@ Orden de construcción: **D** primero (la mitad de los reels del período), desp
 ## Voz
 
 - Español rioplatense con voseo en todos los reels (`R-FOR-01`).
-- Motor: **pendiente de decisión** (clon de la voz de Tomás con Qwen3-TTS o voz diseñada). No usar Kokoro para estos reels: no tiene acento rioplatense.
-- Números escritos en palabras en el texto que va al motor de voz.
+- Motor: **voz de marca sintética** clonada con Qwen3-TTS a partir de `assets/voz/voz_marca.wav` (detalles en `assets/voz/README.md`). Nunca usar la voz de Tomás ni de otra persona real. No usar Kokoro: no tiene acento rioplatense.
+- Generar frase por frase y unir con pausas naturales, para poder regenerar solo la frase que falle.
+- Números, siglas y cifras escritos como se dicen en el texto que va al motor de voz («siete siete siete», «te te eme», «tres de»).
+- Control de la voz: transcribir cada frase con Whisper y compararla con el texto. Si falta o cambia una palabra (por ejemplo «chicar» en lugar de «achicar»), regenerar esa frase. Revisar que los verbos en voseo lleven el acento en la última sílaba («comentá», «guardalo»).
 - Tiempos por palabra con faster-whisper (entorno `~/video-tools/.venv`) → `words.json`. Las animaciones y los subtítulos se sincronizan con esos tiempos.
 
 ## Música y sonido

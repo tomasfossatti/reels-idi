@@ -4,6 +4,7 @@ Cada cambio que pide Tomás durante la calibración se anota acá y se convierte
 
 | Fecha | ID | Plantilla | Qué pidió Tomás | Regla nueva en CLAUDE.md |
 |---|---|---|---|---|
+| 11/12/2026 | — | Todas | No usar su voz; elegir una voz sintética. Eligió la candidata «mujer clara» | Voz de marca sintética clonada desde `assets/voz/voz_marca.wav` (sección «Voz») |
 
 ## Racha de aprobaciones sin cambios por plantilla
 
