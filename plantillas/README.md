@@ -5,7 +5,7 @@ Cada plantilla vive en su carpeta y se construye la primera vez que una pieza de
 | Carpeta | Plantilla | Reels en el período | Estado |
 |---|---|---|---|
 | `D/` | Método | 66 | por construir |
-| `A/` | Objeto | 12 | por construir |
+| `A/` | Objeto | 12 | primera versión (P002) |
 | `C/` | Historia | 12 | por construir |
 | `E/` | Conversación | 33 | por construir |
 | `B/` | Cuentas | 5 | por construir |

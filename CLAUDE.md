@@ -9,7 +9,8 @@ Leé la estrategia completa la primera vez en cada sesión. No la resumas de mem
 
 ## Estructura del repositorio
 
-- `plantillas/<letra>/`: componentes reutilizables de cada plantilla.
+- `plantillas/<letra>/`: componentes reutilizables de cada plantilla, con su README (cómo se renderiza y qué datos recibe).
+- `herramientas/`: scripts compartidos (`voz.py`).
 - `reserva/`: reels evergreen que ya pasaron el control de calidad, listos para reemplazar una pieza que falla.
 - `assets/sonidos/`: biblioteca de efectos de Pixabay; `assets/musica/`: música ambiental; `assets/voz/`: grabación de referencia para el clon de voz; `assets/objetos/`: modelos 3D exportados desde Blender.
 - `modo.txt` y `calibracion.md`: ver «Modos de trabajo».
@@ -49,7 +50,7 @@ El modo vigente está en `modo.txt` (`calibracion` o `produccion`). Si el archiv
 
 Lo hace siempre un **revisor independiente**: un subagente que no escribió la pieza, que recibe el guion final, el caption, `fuentes.md`, las fotos fijas del video y la estrategia, y no ve el razonamiento de quien la produjo. Devuelve `aprobado` o una lista de fallas con el ID de la regla.
 
-1. **Técnico (por código):** duración de 45 a 75 s, 1080×1920 a 30 fps, audio sin saturar, el texto del hook aparece en pantalla antes del segundo 2, subtítulos sincronizados con `words.json`, ningún elemento fuera de la safe zone.
+1. **Técnico (por código):** duración de 45 a 75 s, 1080×1920 a 30 fps, audio sin saturar, el texto del hook aparece en pantalla antes del segundo 2, subtítulos sincronizados con `words.json`, ningún elemento fuera de la safe zone. La banda de subtítulos se mide cuadro por cuadro con `python3 herramientas/control_subtitulos.py videos/<ID>-<fecha> <video.mp4>`: no puede quedar vacía en ninguna frase con subtítulos (ni en las pausas de coma ni entre frases).
 2. **Visual (con fotos fijas del hook, de cada cambio de escena y del cierre):** colores y tipografías de `R-FOR-05`, ninguna palabra en pantalla que no diga la voz, subtítulos ocultos durante las animaciones a pantalla completa, animación legible y relacionada con lo que se dice.
 3. **Contenido:** revisión de la tabla de la sección 14.1 de la estrategia, `R-EST-01` a `R-EST-11`, CTA permitido para la fecha y nada que deba figurar como «a confirmar» escrito como dato.
 4. **Fuentes:** cada cifra, fecha o hecho de una empresa se vuelve a verificar abriendo la fuente, no desde memoria. Si la fuente no lo sostiene, la pieza falla.
@@ -68,6 +69,8 @@ Lo hace siempre un **revisor independiente**: un subagente que no escribió la p
 - Patrones prohibidos `R-EST-01` a `R-EST-11`: revisarlos frase por frase antes de mostrar el guion. Usar la skill `human-writing` si está disponible.
 - Personas o resultados reales: solo si ya pasaron y hay autorización (`R-REAL-01` a `R-REAL-03`).
 - Fuentes: la cifra va en la voz cuando suma credibilidad («según…») y la fuente completa va en el caption y en `fuentes.md`, porque en pantalla solo pueden aparecer las palabras de los subtítulos.
+- Un hecho de una empresa nunca dice más que su fuente: conservar los cuantificadores y restricciones del original («una sola maqueta», «casi entero», «uno de los primeros») y no agregar acciones que la fuente no menciona. Ejemplo (P002): «construyó en físico solo la nariz» dice más que «hizo una sola maqueta, la de la nariz».
+- Cada pronombre con su antecedente claro («el día en que comprás el producto», no «el día en que lo comprás» después de «una idea»).
 - Fechas sensibles: revisar la sección 13 (por ejemplo, el 24/3 sin humor ni hot take).
 
 ## Reglas visuales (todas las plantillas)
@@ -101,7 +104,8 @@ Orden de construcción: **D** primero (la mitad de los reels del período), desp
 - Generar frase por frase y unir con pausas naturales, para poder regenerar solo la frase que falle.
 - Números, siglas y cifras escritos como se dicen en el texto que va al motor de voz («siete siete siete», «te te eme», «tres de»).
 - Control de la voz: transcribir cada frase con Whisper y compararla con el texto. Si falta o cambia una palabra (por ejemplo «chicar» en lugar de «achicar»), regenerar esa frase. Revisar que los verbos en voseo lleven el acento en la última sílaba («comentá», «guardalo»).
-- Tiempos por palabra con faster-whisper (entorno `~/video-tools/.venv`) → `words.json`. Las animaciones y los subtítulos se sincronizan con esos tiempos.
+- Todo lo anterior lo hace `python3 herramientas/voz.py videos/<ID>-<fecha>` a partir de `voz/frases.json` (`tts` es lo que lee el motor, `texto` lo que va en subtítulos). Deja `voz.wav`, `segmentos.json`, `words.json` (tiempos por palabra con faster-whisper) y `control.json`. Si la corrida se corta, al relanzarla retoma desde la última frase hecha.
+- Requisitos: `pip install qwen-tts faster-whisper soundfile num2words`. La primera corrida descarga los modelos (unos 5 GB).
 
 ## Música y sonido
 
